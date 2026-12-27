@@ -1,0 +1,4 @@
+# The app itself uses only the Python standard library - no install needed
+# to run locally. psycopg is only used inside Docker to talk to Postgres;
+# without it the code falls back to SQLite automatically.
+psycopg[binary]>=3.1

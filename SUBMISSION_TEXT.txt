@@ -1,0 +1,30 @@
+Paste this into the Wellfound "What interests you about working for this
+company?" box, replacing the two placeholders first.
+
+---
+
+GitHub repo: [GITHUB LINK]
+Loom walkthrough (<5 min): [LOOM LINK]
+
+I built an HR/IT helpdesk agent that answers policy questions with RAG
+(extractive answers with source citations, so it cannot invent policy
+numbers), answers employee-specific questions like E102's leave balance
+through a real MCP server (JSON-RPC over stdio) connected to a database
+(SQLite locally, Postgres via docker-compose), blocks prompt injection and
+off-topic questions with guardrails that run before routing, redacts PII,
+supports voice in/out via the browser Web Speech API with the same
+guardrails on spoken input, and includes a mock create_ticket tool. It
+runs with no paid API keys: `python3 server.py`, and `python3 run_tests.py`
+passes all 10 required test questions.
+
+The hardest part was making the RAG layer admit when it does not know —
+tuning retrieval so an unanswerable question is refused instead of matching
+a random policy — while keeping the MCP protocol, guardrails and voice
+pipeline composing cleanly without paid APIs. What I would improve next:
+real embeddings with pgvector instead of TF-IDF, an LLM for natural
+rephrasing and tool-calling, per-user authentication so employees only see
+their own data, and a monday.com integration for real tickets.
+
+I am interested in GoAified because I want to build production AI agents,
+and this assignment is exactly the kind of system I want to work on:
+agents that are useful, grounded and safe.
